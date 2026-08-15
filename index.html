@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinkie Hair – Phụ kiện tóc xinh cho nàng</title>
+<meta name="description" content="Pinkie Hair – kẹp tóc và phụ kiện tóc tone hồng pastel xinh xắn, mềm mại, bền đẹp và dễ phối cùng mọi outfit.">
+<style>
+:root {
+  --pink:#e9a9c3;
+  --pink-dark:#b96d91;
+  --pink-soft:#fdf0f5;
+  --pink-pale:#fff8fb;
+  --cream:#fffaf7;
+  --text:#46343b;
+  --muted:#8b747d;
+  --white:#fff;
+  --border:#f0dce4;
+  --shadow:0 16px 45px rgba(135,75,100,.10);
+  --shadow-hover:0 22px 55px rgba(135,75,100,.17);
+  --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.section{padding:95px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 48px}
+.eyebrow{color:var(--pink-dark);font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.section-title{font-family:Georgia,serif;font-size:clamp(34px,5vw,52px);line-height:1.12;margin:10px 0 14px}
+.section-subtitle{color:var(--muted);font-size:16px}
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,250,247,.84);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.3s}
+header.scrolled{border-color:var(--border);box-shadow:0 8px 30px rgba(80,40,55,.06)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:22px;font-weight:700}
+.logo img{width:43px;height:43px;object-fit:contain}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:700}
+.nav-links a{color:#67525a;position:relative}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:var(--pink-dark);transition:.25s}
+.nav-links a:hover:after,.nav-links a.active:after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--text);font-size:19px;display:grid;place-items:center;transition:.2s}
+.icon-btn:hover{background:var(--pink-soft);transform:translateY(-2px)}
+.cart-btn{position:relative}
+.cart-count{position:absolute;right:1px;top:0;background:var(--pink-dark);color:white;width:18px;height:18px;border-radius:50%;font-size:10px;display:grid;place-items:center;font-weight:800}
+.menu-btn{display:none}
+.hero{padding:145px 0 90px;background:radial-gradient(circle at 82% 25%,#f9d7e4 0,transparent 29%),linear-gradient(135deg,#fffaf7 0%,#fff1f6 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:9px 16px;color:var(--pink-dark);font-size:12px;font-weight:800;letter-spacing:.08em}
+.hero h1{font-family:Georgia,serif;font-size:clamp(46px,6vw,72px);line-height:1.04;margin:22px 0 20px;letter-spacing:-.03em}
+.hero h1 span{color:var(--pink-dark)}
+.hero p{max-width:520px;color:var(--muted);font-size:17px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:14px 24px;font-weight:800;font-size:14px;transition:.25s}
+.btn-primary{background:var(--pink-dark);color:white;box-shadow:0 10px 25px rgba(185,109,145,.25)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(185,109,145,.32)}
+.btn-outline{background:white;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{background:var(--pink-soft);transform:translateY(-2px)}
+.hero-image{position:relative}
+.hero-image:before{content:"";position:absolute;inset:22px -18px -18px 18px;background:#f2bfd3;border-radius:38px;transform:rotate(3deg)}
+.hero-image img{position:relative;width:100%;aspect-ratio:1.05;object-fit:cover;border-radius:36px;box-shadow:var(--shadow-hover)}
+.float-card{position:absolute;z-index:2;right:-25px;bottom:28px;background:#fff;padding:15px 18px;border-radius:18px;box-shadow:var(--shadow);font-size:13px;font-weight:800}
+.float-card span{display:block;color:var(--pink-dark);font-size:20px}
+.features{background:white;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.feature{padding:25px 30px;text-align:center;border-right:1px solid var(--border)}
+.feature:last-child{border-right:0}
+.feature-icon{font-size:27px;margin-bottom:7px}
+.feature h3{font-size:15px;margin-bottom:4px}
+.feature p{font-size:13px;color:var(--muted)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{background:white;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 25px rgba(100,55,75,.05);transition:.3s}
+.product-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-hover)}
+.product-image-wrap{position:relative;overflow:hidden;background:var(--pink-soft)}
+.product-image{width:100%;aspect-ratio:1;object-fit:cover;transition:.5s}
+.product-card:hover .product-image{transform:scale(1.06)}
+.product-badge{position:absolute;z-index:2;left:12px;top:12px;background:#fff;border-radius:999px;padding:6px 9px;font-size:9px;font-weight:900;color:var(--pink-dark);letter-spacing:.05em}
+.quick-btn{position:absolute;right:12px;top:12px;border:0;width:34px;height:34px;border-radius:50%;background:#fff;font-size:18px;color:var(--pink-dark);box-shadow:0 5px 15px rgba(0,0,0,.08)}
+.product-info{padding:18px}
+.stars{font-size:11px;color:#d792ad;letter-spacing:2px;margin-bottom:5px}
+.stars span{color:#9a818a;letter-spacing:0;margin-left:3px}
+.product-info h3{font-family:Georgia,serif;font-size:18px;line-height:1.3}
+.product-desc{color:var(--muted);font-size:12px;margin:6px 0 15px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.product-bottom strong{color:var(--pink-dark);font-size:16px}
+.add-btn{border:0;border-radius:999px;padding:9px 13px;background:var(--pink-soft);color:var(--pink-dark);font-weight:800;font-size:11px;transition:.2s}
+.add-btn:hover{background:var(--pink);color:#fff}
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.about-image{position:relative}
+.about-image img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:35px}
+.about-image:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid #efc6d5;border-radius:35px;z-index:0}
+.about-image img{position:relative;z-index:1}
+.about-copy p{color:var(--muted);margin:18px 0}
+.about-list{display:grid;gap:13px;margin-top:25px}
+.about-list div{display:flex;gap:11px;align-items:flex-start;font-size:14px;font-weight:700}
+.check{width:24px;height:24px;flex:none;border-radius:50%;background:var(--pink-soft);color:var(--pink-dark);display:grid;place-items:center}
+.reviews{background:linear-gradient(180deg,#fff8fb,#fffaf7)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:#fff;border:1px solid var(--border);border-radius:24px;padding:27px;box-shadow:0 8px 25px rgba(100,55,75,.04)}
+.review-stars{color:#d792ad;letter-spacing:3px}
+.review p{font-family:Georgia,serif;font-size:17px;line-height:1.65;margin:14px 0 22px}
+.reviewer{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--pink-soft);display:grid;place-items:center;font-size:18px}
+.contact{background:#fff}
+.contact-box{background:linear-gradient(135deg,#fff1f6,#fdf9f7);border:1px solid var(--border);border-radius:34px;padding:50px;display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+.contact-copy p{color:var(--muted);margin-top:15px}
+.contact-info{margin-top:25px;display:grid;gap:12px;font-size:14px}
+.contact-form{display:grid;gap:13px}
+.field{display:grid;gap:6px}
+.field label{font-size:12px;font-weight:800}
+.field input,.field textarea{border:1px solid var(--border);background:#fff;border-radius:15px;padding:13px 15px;outline:none;transition:.2s;color:var(--text)}
+.field input:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(233,169,195,.18)}
+.field textarea{min-height:110px;resize:vertical}
+footer{background:#46343b;color:#fff;padding:48px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.footer-logo{font-family:Georgia,serif;font-size:25px;font-weight:700}
+footer p,footer a{color:#d8c8ce;font-size:13px}
+.footer-title{font-weight:800;margin-bottom:13px}
+.footer-links{display:grid;gap:8px}
+.footer-links a:hover{color:white}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:35px;padding-top:20px;text-align:center;font-size:12px;color:#cdbbc3}
+.overlay{position:fixed;inset:0;background:rgba(35,20,27,.45);backdrop-filter:blur(4px);z-index:2000;opacity:0;visibility:hidden;transition:.25s}
+.overlay.show{opacity:1;visibility:visible}
+.cart-drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:#fff;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.overlay.show .cart-drawer{transform:translateX(0)}
+.drawer-head{padding:23px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.drawer-head h2{font-family:Georgia,serif}
+.drawer-items{padding:20px;overflow:auto;flex:1;display:grid;align-content:start;gap:13px}
+.cart-item{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--border);padding-bottom:13px}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:13px;background:var(--pink-soft)}
+.cart-item h4{font-size:13px;line-height:1.3}
+.cart-item p{font-size:12px;color:var(--pink-dark);font-weight:800;margin-top:3px}
+.qty{display:flex;align-items:center;gap:7px;margin-top:7px}
+.qty button{width:23px;height:23px;border:1px solid var(--border);background:#fff;border-radius:50%}
+.remove{border:0;background:transparent;color:#b88b9b;font-size:11px}
+.drawer-bottom{padding:20px;border-top:1px solid var(--border);background:#fff}
+.total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:14px}
+.total strong{color:var(--pink-dark);font-size:20px}
+.drawer-bottom .btn{width:100%}
+.empty{text-align:center;color:var(--muted);padding:45px 10px}
+.modal{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:2100;background:rgba(35,20,27,.45);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.25s}
+.modal.show{opacity:1;visibility:visible}
+.modal-card{background:#fff;border-radius:28px;width:min(780px,100%);padding:28px;position:relative;transform:translateY(15px);transition:.3s}
+.modal.show .modal-card{transform:translateY(0)}
+.modal-close{position:absolute;right:15px;top:15px;width:35px;height:35px;border:0;border-radius:50%;background:var(--pink-soft);color:var(--pink-dark);font-size:20px}
+.quick-view{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.quick-view img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:var(--pink-soft)}
+.quick-view h2{font-family:Georgia,serif;font-size:30px;line-height:1.2}
+.quick-price{color:var(--pink-dark);font-size:22px;font-weight:900;margin:12px 0}
+.toast{position:fixed;right:22px;bottom:22px;z-index:3000;background:#46343b;color:#fff;padding:13px 17px;border-radius:14px;box-shadow:var(--shadow-hover);transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s;font-size:13px}
+.toast.show{transform:translateY(0);opacity:1}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+  .nav-links{position:absolute;left:20px;right:20px;top:82px;background:#fff;border:1px solid var(--border);border-radius:20px;padding:15px;display:none;flex-direction:column;align-items:stretch;gap:3px;box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px;border-radius:12px}
+  .nav-links a:hover{background:var(--pink-soft)}
+  .nav-links a:after{display:none}
+  .menu-btn{display:grid}
+  .hero-grid{grid-template-columns:1fr;gap:45px}
+  .hero{padding-top:125px}
+  .hero-image{max-width:620px;margin:auto;width:100%}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:45px}
+  .about-image{max-width:580px}
+  .contact-box{grid-template-columns:1fr;padding:35px}
+}
+@media(max-width:600px){
+  .container{width:min(100% - 28px,1120px)}
+  .section{padding:70px 0}
+  .hero h1{font-size:46px}
+  .hero p{font-size:15px}
+  .float-card{right:8px;bottom:15px}
+  .feature-grid{grid-template-columns:1fr}
+  .feature{border-right:0;border-bottom:1px solid var(--border)}
+  .feature:last-child{border-bottom:0}
+  .product-grid{gap:12px}
+  .product-info{padding:13px}
+  .product-info h3{font-size:15px}
+  .product-desc{display:none}
+  .product-bottom{align-items:flex-end;flex-direction:column}
+  .product-bottom,.add-btn{width:100%}
+  .add-btn{padding:9px}
+  .review-grid{grid-template-columns:1fr}
+  .contact-box{padding:25px}
+  .footer-grid{grid-template-columns:1fr;gap:25px}
+  .quick-view{grid-template-columns:1fr;gap:18px}
+  .modal-card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <img src="./index_files/logo-nv8Vs1U2.png" alt="Pinkie Hair">
+      <span>Pinkie Hair</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active">Trang chủ</a>
+      <a href="#products">Sản phẩm</a>
+      <a href="#about">Về chúng tôi</a>
+      <a href="#reviews">Đánh giá</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="focusSearch()" aria-label="Tìm kiếm">⌕</button>
+      <button class="icon-btn cart-btn" onclick="openCart()" aria-label="Giỏ hàng">🛍<span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="hero-tag">✦ PHỤ KIỆN TÓC XINH CHO NÀNG</span>
+      <h1>Xinh xắn từ những <span>điều nhỏ nhất.</span></h1>
+      <p>Khám phá những chiếc kẹp tóc mềm mại, bền đẹp và dễ phối cùng mọi outfit – từ đồng phục đi học đến những buổi dạo phố cuối tuần.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-primary">Khám phá sản phẩm →</a>
+        <a href="#about" class="btn btn-outline">Về Pinkie Hair</a>
+      </div>
+    </div>
+    <div class="hero-image reveal">
+      <img src="./index_files/hero-B8WkHnY7.jpg" alt="Bộ sưu tập kẹp tóc Pinkie Hair">
+      <div class="float-card">Phụ kiện được yêu thích<span>♡ Pinkie Hair</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container feature-grid">
+    <div class="feature"><div class="feature-icon">🌸</div><h3>Thiết kế xinh xắn</h3><p>Tông hồng pastel nữ tính, dễ thương.</p></div>
+    <div class="feature"><div class="feature-icon">✨</div><h3>Mềm mại & bền đẹp</h3><p>Ưu tiên trải nghiệm sử dụng hàng ngày.</p></div>
+    <div class="feature"><div class="feature-icon">🎀</div><h3>Dễ phối mọi outfit</h3><p>Đi học, đi làm hay đi chơi đều hợp.</p></div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pinkie Collection</div>
+      <h2 class="section-title">Phụ kiện được yêu thích</h2>
+      <p class="section-subtitle">Những mẫu kẹp tóc nhỏ xinh giúp outfit của nàng thêm một chút ngọt ngào.</p>
+    </div>
+    <div class="product-grid" id="productGrid">
+      
+      <article class="product-card reveal" data-name="Kẹp tóc nơ hồng pastel">
+        <div class="product-image-wrap">
+          <span class="product-badge">BÁN CHẠY</span>
+          <img src="./index_files/logo-nv8Vs1U2.png" alt="Logo Pinkie Hair" class="product-image" loading="lazy">
+          <button class="quick-btn" type="button" aria-label="Xem nhanh" onclick="openQuickView(0)">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="stars">★★★★★ <span>5.0</span></div>
+          <h3>$Kẹp tóc nơ hồng pastel</h3>
+          <p class="product-desc">Thiết kế xinh xắn, dễ phối đồ và phù hợp cho mọi ngày.</p>
+          <div class="product-bottom">
+            <strong>$29.000đ</strong>
+            <button class="add-btn" type="button" onclick="addToCart($0)">Thêm giỏ</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card reveal" data-name="Kẹp càng cua hoa hồng">
+        <div class="product-image-wrap">
+          <span class="product-badge">BÁN CHẠY</span>
+          <img src="./index_files/p2-0zy_svZH.jpg" alt="Kẹp càng cua hoa hồng" class="product-image" loading="lazy">
+          <button class="quick-btn" type="button" aria-label="Xem nhanh" onclick="openQuickView(1)">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="stars">★★★★★ <span>5.0</span></div>
+          <h3>$Kẹp càng cua hoa hồng</h3>
+          <p class="product-desc">Thiết kế xinh xắn, dễ phối đồ và phù hợp cho mọi ngày.</p>
+          <div class="product-bottom">
+            <strong>$30.000đ</strong>
+            <button class="add-btn" type="button" onclick="addToCart($1)">Thêm giỏ</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card reveal" data-name="Kẹp tóc ngọc trai">
+        <div class="product-image-wrap">
+          <span class="product-badge">YÊU THÍCH</span>
+          <img src="./index_files/p3-Cj8qf2-l.jpg" alt="Kẹp tóc ngọc trai" class="product-image" loading="lazy">
+          <button class="quick-btn" type="button" aria-label="Xem nhanh" onclick="openQuickView(2)">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="stars">★★★★★ <span>5.0</span></div>
+          <h3>$Kẹp tóc ngọc trai</h3>
+          <p class="product-desc">Thiết kế xinh xắn, dễ phối đồ và phù hợp cho mọi ngày.</p>
+          <div class="product-bottom">
+            <strong>$29.000đ</strong>
+            <button class="add-btn" type="button" onclick="addToCart($2)">Thêm giỏ</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card reveal" data-name="Kẹp nơ satin bản lớn">
+        <div class="product-image-wrap">
+          <span class="product-badge">YÊU THÍCH</span>
+          <img src="./index_files/p4-CG3m3okM.jpg" alt="Kẹp nơ satin bản lớn" class="product-image" loading="lazy">
+          <button class="quick-btn" type="button" aria-label="Xem nhanh" onclick="openQuickView(3)">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="stars">★★★★★ <span>5.0</span></div>
+          <h3>$Kẹp nơ satin bản lớn</h3>
+          <p class="product-desc">Thiết kế xinh xắn, dễ phối đồ và phù hợp cho mọi ngày.</p>
+          <div class="product-bottom">
+            <strong>$35.000đ</strong>
+            <button class="add-btn" type="button" onclick="addToCart($3)">Thêm giỏ</button>
+          </div>
+        </div>
+      </article>
+    
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-image reveal">
+      <img src="./index_files/hero-B8WkHnY7.jpg" alt="Pinkie Hair pastel">
+    </div>
+    <div class="about-copy reveal">
+      <div class="eyebrow">About Pinkie Hair</div>
+      <h2 class="section-title">Một chiếc kẹp tóc nhỏ, một chút tự tin mỗi ngày.</h2>
+      <p>Pinkie Hair được tạo nên dành cho những cô nàng yêu sự xinh xắn, nhẹ nhàng nhưng vẫn muốn thể hiện cá tính riêng. Chúng mình chọn những thiết kế dễ dùng, dễ phối và phù hợp với phong cách trẻ trung.</p>
+      <div class="about-list">
+        <div><span class="check">✓</span><span>Phong cách hồng pastel nữ tính, hiện đại.</span></div>
+        <div><span class="check">✓</span><span>Sản phẩm phù hợp học sinh, sinh viên và Gen Z.</span></div>
+        <div><span class="check">✓</span><span>Mức giá dễ tiếp cận cho nhu cầu mua sắm hàng ngày.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Customer Love</div>
+      <h2 class="section-title">Nàng nói gì về Pinkie?</h2>
+      <p class="section-subtitle">Một vài lời yêu thương dành cho những món phụ kiện nhỏ xinh.</p>
+    </div>
+    <div class="review-grid">
+      <article class="review reveal"><div class="review-stars">★★★★★</div><p>“Kẹp lên tóc rất xinh, màu pastel đúng gu mình. Nhìn ngoài còn đáng yêu hơn hình.”</p><div class="reviewer"><div class="avatar">🌷</div><span>Minh Anh<br><small>Khách hàng Pinkie Hair</small></span></div></article>
+      <article class="review reveal"><div class="review-stars">★★★★★</div><p>“Giá sinh viên mà mẫu mã rất dễ thương. Mình mua một chiếc rồi quay lại mua thêm.”</p><div class="reviewer"><div class="avatar">🎀</div><span>Ngọc Hân<br><small>Khách hàng Pinkie Hair</small></span></div></article>
+      <article class="review reveal"><div class="review-stars">★★★★★</div><p>“Kẹp càng cua chắc tay, phối với đồ đi học hay đi chơi đều hợp. Rất thích vibe của shop.”</p><div class="reviewer"><div class="avatar">💗</div><span>Thảo Vy<br><small>Khách hàng Pinkie Hair</small></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div class="contact-copy">
+        <div class="eyebrow">Let's Talk</div>
+        <h2 class="section-title">Cùng Pinkie chọn món phụ kiện xinh cho nàng nhé!</h2>
+        <p>Điền thông tin bên cạnh để Pinkie Hair tư vấn sản phẩm hoặc hỗ trợ đơn hàng của bạn.</p>
+        <div class="contact-info">
+          <div>📩 pinkiehair@gmail.com</div>
+          <div>📱 09xx xxx xxx</div>
+          <div>📍 Bình Dương, Việt Nam</div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <div class="field"><label>Họ và tên</label><input id="name" required placeholder="Nhập tên của bạn"></div>
+        <div class="field"><label>Số điện thoại</label><input id="phone" required placeholder="Nhập số điện thoại"></div>
+        <div class="field"><label>Nội dung</label><textarea id="message" placeholder="Bạn muốn Pinkie tư vấn gì?"></textarea></div>
+        <button class="btn btn-primary" type="submit">Gửi liên hệ ♡</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">Pinkie Hair</div><p style="margin-top:10px;max-width:320px">Kẹp tóc xinh xắn, chất liệu mềm mại và bền đẹp, dễ phối cùng mọi outfit.</p></div>
+      <div><div class="footer-title">Khám phá</div><div class="footer-links"><a href="#products">Sản phẩm</a><a href="#about">Về chúng tôi</a><a href="#reviews">Đánh giá</a></div></div>
+      <div><div class="footer-title">Hỗ trợ</div><div class="footer-links"><a href="#contact">Liên hệ</a><a href="#" onclick="openCart();return false">Giỏ hàng</a><a href="#home">Về đầu trang ↑</a></div></div>
+    </div>
+    <div class="copyright">© 2026 Pinkie Hair. Made with ♡ for every pretty day.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="cartOverlay" onclick="closeCart(event)">
+  <aside class="cart-drawer" onclick="event.stopPropagation()">
+    <div class="drawer-head"><h2>Giỏ hàng</h2><button class="icon-btn" onclick="closeCart()">×</button></div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-bottom">
+      <div class="total"><span>Tổng cộng</span><strong id="cartTotal">0đ</strong></div>
+      <button class="btn btn-primary" onclick="checkout()">Tiến hành đặt hàng</button>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="quickModal" onclick="closeQuickView(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeQuickView()">×</button>
+    <div class="quick-view" id="quickViewContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+      {name:'Kẹp tóc nơ hồng pastel', price:'29.000đ', img:'./index_files/logo-nv8Vs1U2.png'},
+      {name:'Kẹp càng cua hoa hồng', price:'30.000đ', img:'./index_files/p2-0zy_svZH.jpg'},
+      {name:'Kẹp tóc ngọc trai', price:'29.000đ', img:'./index_files/p3-Cj8qf2-l.jpg'},
+      {name:'Kẹp nơ satin bản lớn', price:'35.000đ', img:'./index_files/p4-CG3m3okM.jpg'}
+];
+
+let cart = JSON.parse(localStorage.getItem("pinkieCart") || "[]");
+
+function moneyToNumber(value) {
+  return parseInt(String(value).replace(/\D/g,"")) || 0;
+}
+function formatMoney(value) {
+  return new Intl.NumberFormat("vi-VN").format(value) + "đ";
+}
+function saveCart() {
+  localStorage.setItem("pinkieCart", JSON.stringify(cart));
+  renderCart();
+}
+function addToCart(index) {
+  const p = products[index];
+  const found = cart.find(x => x.name === p.name);
+  if(found) found.qty++;
+  else cart.push({...p, qty:1});
+  saveCart();
+  showToast("Đã thêm " + p.name + " vào giỏ ♡");
+}
+function changeQty(index, delta) {
+  cart[index].qty += delta;
+  if(cart[index].qty <= 0) cart.splice(index,1);
+  saveCart();
+}
+function removeCart(index) {
+  cart.splice(index,1);
+  saveCart();
+}
+function renderCart() {
+  const box = document.getElementById("cartItems");
+  const count = cart.reduce((sum,x)=>sum+x.qty,0);
+  document.getElementById("cartCount").textContent = count;
+  if(!cart.length) {
+    box.innerHTML = '<div class="empty">🛍<br><br>Giỏ hàng của bạn đang trống.<br>Hãy chọn một món xinh xinh nhé!</div>';
+  } else {
+    box.innerHTML = cart.map((p,i)=>`
+      <div class="cart-item">
+        <img src="${p.img}" alt="${p.name}">
+        <div>
+          <h4>${p.name}</h4>
+          <p>${p.price}</p>
+          <div class="qty">
+            <button onclick="changeQty(${i},-1)">−</button>
+            <span>${p.qty}</span>
+            <button onclick="changeQty(${i},1)">+</button>
+          </div>
+        </div>
+        <button class="remove" onclick="removeCart(${i})">Xóa</button>
+      </div>`).join("");
+  }
+  const total = cart.reduce((sum,x)=>sum + moneyToNumber(x.price)*x.qty,0);
+  document.getElementById("cartTotal").textContent = formatMoney(total);
+}
+function openCart() {
+  document.getElementById("cartOverlay").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeCart(e) {
+  if(e && e.target !== document.getElementById("cartOverlay")) return;
+  document.getElementById("cartOverlay").classList.remove("show");
+  document.body.style.overflow="";
+}
+function openQuickView(index) {
+  const p = products[index];
+  document.getElementById("quickViewContent").innerHTML = `
+    <img src="${p.img}" alt="${p.name}">
+    <div>
+      <div class="eyebrow">Pinkie Hair</div>
+      <h2>${p.name}</h2>
+      <div class="quick-price">${p.price}</div>
+      <p style="color:#8b747d;margin-bottom:20px">Thiết kế xinh xắn, dễ phối cùng đồng phục, outfit đi chơi và nhiều phong cách khác nhau.</p>
+      <button class="btn btn-primary" onclick="addToCart(${index});closeQuickView()">Thêm vào giỏ ♡</button>
+    </div>`;
+  document.getElementById("quickModal").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeQuickView(e) {
+  if(e && e.target !== document.getElementById("quickModal")) return;
+  document.getElementById("quickModal").classList.remove("show");
+  document.body.style.overflow="";
+}
+function checkout() {
+  if(!cart.length) return showToast("Giỏ hàng đang trống ♡");
+  closeCart();
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+  showToast("Hãy điền thông tin để Pinkie Hair nhận đơn nhé!");
+}
+function submitForm(e) {
+  e.preventDefault();
+  showToast("Pinkie Hair đã nhận thông tin của bạn ♡");
+  e.target.reset();
+}
+function showToast(message) {
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("open");
+}
+function focusSearch() {
+  showToast("Tính năng tìm kiếm sẽ được bổ sung trong phiên bản tiếp theo ♡");
+}
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
+window.addEventListener("scroll",()=>{
+  document.getElementById("header").classList.toggle("scrolled",window.scrollY>20);
+});
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add("visible");});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+renderCart();
+</script>
+</body>
+</html>
